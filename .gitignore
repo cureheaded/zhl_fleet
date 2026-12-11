@@ -1,0 +1,23 @@
+# Lokale Outlook-gegevens en instellingen
+scripts/wagenagenda-export/
+scripts/fleet-settings.json
+scripts/fleet-analysis.json
+
+# Browserprofielen en lokale weergavecontroles
+scripts/browser-*/
+scripts/*-preview.png
+scripts/chart-dom.html
+
+# Tijdelijke migratie- en controlescripts
+scripts/update-dashboard.py
+scripts/check-chart-layout.cjs
+
+# Logs, caches en lokale ontwikkelbestanden
+*.log
+*.tmp
+node_modules/
+__pycache__/
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm');
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/wagenagenda-export/data.js','utf8'),ctx);const data=ctx.window.FLEET_DATA;
+const source=fs.readFileSync(__dirname+'/fleet-dashboard.html','utf8').split('<script>')[1].split('</script>')[0];vm.runInContext(source.slice(source.indexOf('function union'),source.indexOf('if(!data)')),ctx);
+const calendars=data.Calendars.filter(c=>c.Status==='OK'),names=calendars.map(c=>c.Wagen),hist=new Map(),daily=[],windows=[];
+for(let d=new Date(data.From+'T12:00:00');d<new Date(data.Until+'T00:00:00');d.setDate(d.getDate()+1)){
+ if([0,6].includes(d.getDay()))continue;
+ const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),start=+new Date(date+'T08:00:00'),end=+new Date(date+'T17:00:00'),points=new Map([[start,0],[end,0]]);windows.push([start,end]);
+ for(const name of names){const xs=[];for(const e of data.Events){if(e.Wagen!==name||Number(e.BezetStatus)===0||[5,7].includes(Number(e.MeetingStatus)))continue;const a=Math.max(start,+new Date(e.StartLokaal)),b=Math.min(end,+new Date(e.EindeLokaal));if(b>a)xs.push([a,b]);}for(const [a,b] of ctx.union(xs)){points.set(a,(points.get(a)||0)+1);points.set(b,(points.get(b)||0)-1);}}
+ let active=0,last=start,peak=0;for(const [at,delta]of [...points].sort((a,b)=>a[0]-b[0])){if(at>last)hist.set(active,(hist.get(active)||0)+at-last);active+=delta;peak=Math.max(peak,active);last=at;}daily.push({date,peak});
+}
+const result=ctx.calculate(data.Events,names,windows),total=[...result.per.values()].reduce((a,b)=>a+b,0),duration=result.duration;
+const report={from:data.From,untilExclusive:data.Until,generated:data.Generated,vehicles:data.Calendars.length,usable:names.length,excluded:data.Calendars.filter(c=>c.Status!=='OK').map(c=>({name:c.Wagen,status:c.Status,error:c.Fout})),workdays:windows.length,occupancyPercent:100*total/(duration*names.length),averageConcurrent:total/duration,peak:result.peak,perVehicle:[...result.per].map(([name,ms])=>({name,percent:100*ms/duration,hours:ms/3600000})).sort((a,b)=>a.percent-b.percent),histogram:[...hist].sort((a,b)=>a[0]-b[0]).map(([count,ms])=>({count,hours:ms/3600000,percent:100*ms/duration})),peakDays:daily.filter(d=>d.peak===result.peak),capacityScenarios:Array.from({length:names.length},(_,i)=>{const capacity=i+1,over=[...hist].filter(([count])=>count>capacity).reduce((sum,[,ms])=>sum+ms,0);return {capacity,exceededHours:over/3600000,exceededPercent:100*over/duration,exceededDays:daily.filter(d=>d.peak>capacity).length};})};
+fs.writeFileSync(__dirname+'/fleet-analysis.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

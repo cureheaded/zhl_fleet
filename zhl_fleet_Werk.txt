@@ -1,0 +1,50 @@
+Stand op 11 december 2026: de lokale app voor wagenbezetting is functioneel. De belangrijkste gevraagde functies zijn gebouwd en getest. De grootste open punten zijn de volledigheid en actualiteit van de Outlook-gegevens en het afronden van de GitHub-publicatie.
+
+Dit overzicht is gebaseerd op beide gevonden projectgesprekken — “Analyseer wagengebruik” en “Voeg wagenagenda-instellingen toe” — en controle van de huidige projectbestanden.
+
+VOLLEDIG GEÏMPLEMENTEERD
+
+- Outlook uitlezen: lokale PowerShell-export via klassieke Outlook, met terugkerende reserveringen en foutregistratie per agenda.
+- Wagenselectie: agenda’s afzonderlijk aan- en uitvinken, plus alles selecteren/deselecteren. Selectie wordt lokaal bewaard.
+- Bezettingsberekening: gemiddelde bezetting, gereserveerde uren per wagen, piekbezetting en aandeel werktijd waarop alle geselecteerde wagens bezet zijn.
+- Filters: instelbare periode, werkdagen en werkuren. Ook gemiddelde bezetting per weekdag.
+- Reserveringslogica: overlap telt eenmaal; meerdaagse boekingen worden binnen de werkuren verdeeld. Vrije en geannuleerde afspraken worden uitgesloten.
+- Instellingen: wagenagenda’s toevoegen/verwijderen, beschikbare agenda’s zoeken in Outlook en een teamnota per wagen vastleggen.
+- Handmatig verversen: Opnieuw laden haalt de ingestelde agenda’s opnieuw op. Opstarten leest Outlook niet automatisch uit.
+- Meetmomenten: apart tabblad met eigen periode, weekdagen, tijdstippen en wagenselectie. Weergave per wagen of voor het wagenpark.
+- Grafieken: bezettingsbalken, kleurenraster en tijdlijn, met ingeklapte Toon data-tabellen. Percentages staan in de balken.
+- Lokaal starten: dubbelklikbare .cmd-starter en lokale Node.js-server op poort 8766.
+- Foutafhandeling: onleesbare agenda’s worden gemarkeerd en uitgesloten; nul boekingen geeft een waarschuwing.
+
+De drie aanwezige testsuites zijn opnieuw uitgevoerd en geslaagd: bezettingsberekening, meetmomenten en lokale server/instellingen. De grafiekweergave is in het eerdere ontwikkelgesprek ook in de browser gecontroleerd.
+
+GEDEELTELIJK UITGEWERKT OF NOG NIET VOLLEDIG BEVESTIGD
+
+- Volledig wagenpark uitlezen: van de 16 agenda’s zijn er 14 uitleesbaar. De rode liftbus 1-LBA-420 en Renault Master Keuken 2-JGH-872 geven nog een fout.
+- Betrouwbaarheid Nissan: de Nissan 2-BSM-761 heeft nul boekingen. Nog te controleren of dit werkelijk nulgebruik is of een registratie-/synchronisatieprobleem.
+- Actuele gegevens: de laatst opgeslagen export is van 30 oktober 2026, met reserveringen van 30 oktober 2025 t/m 29 oktober 2026. Er is geen nieuwere export aangetroffen.
+- Meerdaagse Outlook-reservering: de berekening is getest met voorbeelden, waaronder de Kangoo. De specifieke echte Outlook-afspraak is niet afzonderlijk bevestigd.
+- Advies over wagenparkgrootte: een eerste analyse is uitgevoerd, maar voertuigtypes, exclusieve teamwagens en ontbrekende agenda’s beperken een definitief afbouwadvies.
+- GitHub-publicatie: op 11 december aangevraagd en voorbereid. .gitignore en documentatie zijn aangepast, maar een succesvolle upload is op het controlemoment nog niet bevestigd.
+
+De eerste wagenparkanalyse is dus daadwerkelijk uitgevoerd: 41,9% gemiddelde bezetting en een piek van 13 gelijktijdig geboekte wagens. Dat zijn historische resultaten, geen actuele decembercijfers. Het eerdere oordeel was om eerst de Nissan en de ontbrekende agenda’s te onderzoeken voordat wagens worden geschrapt.
+
+BESPROKEN MOGELIJKHEDEN DIE NIET ZIJN GEREALISEERD
+
+- Analyse en capaciteitsadvies per voertuigtype of onderlinge vervangbaarheid. Teamnota’s en handmatige selectie bestaan wel; automatische indeling niet.
+- Meting van werkelijk gereden gebruik en geweigerde reserveringsaanvragen. De app analyseert uitsluitend geregistreerde boekingen.
+- Een directe koppeling via Outlook Calendar of Microsoft Graph. Die is besproken als alternatief; de gerealiseerde oplossing gebruikt lokale Outlook-toegang.
+
+Feestdagen, onderhoudsperiodes en wisselende beschikbaarheid door aankoop of uitdienstname worden evenmin automatisch verwerkt. Dit zijn bekende beperkingen, geen aantoonbaar afgeronde of vast ingeplande functies.
+
+LAATSTE WIJZIGINGEN
+
+- 20 oktober: eerste export en dashboard met wagenselectie en bezettingscijfers.
+- 30 oktober: instellingen, teamnota’s, handmatig herladen, weekdaggemiddelden, meetmomenten en grafieken toegevoegd. Grafieken passend gemaakt en wagenselectie ingeklapt.
+- 13 november: .cmd-starter toegevoegd om het dashboard met dubbelklik te openen.
+- 11 december: GitHub-publicatie voorbereid; .gitignore en README bijgewerkt. Upload nog niet bevestigd.
+
+Eerstvolgende prioriteiten: de twee onleesbare agenda’s herstellen, het Nissan-nulresultaat controleren, een actuele export uitvoeren en de GitHub-upload afronden. Daarna kan het capaciteitsadvies per type en team verder worden onderbouwd.
+
+De gebruiksinstructies staan in:
+C:\Users\biesiadab.ZNH\BB-Keep\zhl_fleet\README.md

@@ -1,0 +1,43 @@
+Stand op 11 december 2026: het lokale dashboard is functioneel. De meeste gevraagde functies zijn gebouwd en getest. De gegevens zijn nog niet volledig betrouwbaar voor een definitieve beslissing over het aantal wagens, en de GitHub-publicatie is niet voltooid.
+
+Dit overzicht is gebaseerd op de twee gevonden projectgesprekken — “Analyseer wagengebruik” en “Voeg wagenagenda-instellingen toe” — en controle van de huidige bestanden in C:\Users\biesiadab.ZNH\BB-Keep\zhl_fleet.
+
+DAADWERKELIJK GEÏMPLEMENTEERD
+
+- Outlook-export: reserveringen uitlezen via klassieke Outlook; export naar CSV en dashboardgegevens, zonder medewerkersnamen of afspraakomschrijvingen.
+- Wagenbeheer: agenda’s toevoegen/verwijderen, beschikbare Outlook-agenda’s zoeken en teamnota’s bewaren.
+- Wagenselectie: wagens afzonderlijk aan-/uitvinken; aparte selectie voor meetmomenten.
+- Opstart en herladen: dashboard opent zonder agenda’s uit te lezen. “Opnieuw laden” haalt reserveringen op. Een .cmd-starter ondersteunt dubbelklikken.
+- Bezettingsberekening: periode, werkdagen en werkuren instellen; gemiddelde bezetting, piekgebruik, volledig bezette momenten en gebruik per wagen berekenen.
+- Reserveringslogica: meerdaagse boekingen worden over de werkvensters verdeeld; overlap telt eenmaal. Vrije en geannuleerde afspraken worden uitgesloten.
+- Weekdaggemiddelden: gemiddelde bezetting onder elke geselecteerde weekdag.
+- Meetmomenten: zelf uren kiezen, bijvoorbeeld 10u, 12u en 15u; wisselen tussen boekingsfrequentie per wagen en gelijktijdig gebruik van het wagenpark.
+- Grafieken: bezettingsbalken, kleurenraster en tijdlijn; exacte tabellen onder ingeklapte “Toon data”.
+- Compacte weergave: wagenselectie bij meetmomenten ingeklapt; balkgrafieken passen binnen de paginabreedte en tonen percentages in de balken.
+- Foutafhandeling: onleesbare agenda’s worden gemarkeerd en uitgesloten. Agenda’s zonder boekingen krijgen een waarschuwing.
+
+De drie bestaande testsets voor bezetting, meetmomenten en lokale server zijn vandaag opnieuw geslaagd. De grafiekweergave is eerder ook in een testbrowser gecontroleerd.
+
+GEDEELTELIJK UITGEWERKT OF NOG TE VALIDEREN
+
+- Volledige agendadekking: van de 16 agenda’s zijn er in de opgeslagen export 14 uitleesbaar.
+- Historische volledigheid: het exportscript ondersteunt terugkerende afspraken, maar volledige synchronisatie en bijzondere Outlook-gevallen zijn niet integraal gecontroleerd.
+- Analyse per voertuigtype/team: je kunt handmatig selecteren en teamnota’s gebruiken. Automatische categorieën en regels voor vervangbaarheid bestaan nog niet.
+- Advies over wagenparkgrootte: een eenmalige analyse en analysescript bestaan. Er is geen ingebouwde adviesmodule die rekening houdt met onderhoud, voertuigtypes, teambeperkingen en geweigerde aanvragen.
+- Exportperiode kiezen: de dashboardfilters werken binnen de bestaande export. Herladen gebruikt standaard het afgelopen jaar; een afwijkende exportperiode vereist het PowerShell-script.
+
+OPENSTAANDE PROBLEMEN EN WERK
+
+- Gegevens verversen: de laatste opgeslagen export is van 30 oktober 2026, met 4.685 reserveringen over 30 oktober 2025 t/m 29 oktober 2026. De huidige cijfers beschrijven dus geen actuele decemberperiode.
+- Toegang herstellen: de agenda’s van Liftbus Rood Keuken en Renault Master Keuken zijn onleesbaar.
+- Nissan onderzoeken: nul boekingen kan ongebruik betekenen, maar ook een registratie- of synchronisatieprobleem.
+- Agendanaam bevestigen: de eerdere vergelijking tussen Liftbus Lichtgrijs 2-GVW-102 en 859-ACJ is niet definitief opgelost.
+- GitHub-publicatie afronden: de repository cureheaded/zhl_fleet bestaat, maar is nog leeg. De schrijfaanroep werd geweigerd. Ook lokaal is nog geen Git-repository ingericht.
+
+LAATSTE GEREALISEERDE WIJZIGINGEN
+
+- 30 oktober: meetmomenten, grafieken, uitklapbare data, compacte balken met percentages en ingeklapte wagenselectie.
+- 13 november: .cmd-starter en correcte doorgifte van een fout bij opstart.
+- 11 december: .gitignore voor lokale agenda- en browsergegevens, bijgewerkte startinstructies en opnieuw geslaagde tests.
+
+Een rechtstreekse Outlook Calendar-/Microsoft Graph-koppeling is eerder besproken als alternatief, maar niet gerealiseerd. Automatische wagenparkoptimalisatie, feestdagen-/onderhoudsverwerking en registratie van werkelijk gereden gebruik zijn eveneens niet gebouwd; daarvoor is nog geen concrete implementatie afgesproken.
